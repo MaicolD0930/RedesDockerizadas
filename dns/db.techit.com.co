@@ -1,0 +1,24 @@
+$TTL 86400
+@       IN      SOA     ns1.techit.com.co. admin.techit.com.co. (
+                        2026120301 ; Serial
+                        3600       ; Refresh
+                        1800       ; Retry
+                        604800     ; Expire
+                        86400 )    ; Minimum TTL
+
+; Servidor de nombres y correo del dominio
+@       IN      NS      ns1.techit.com.co.
+@       IN      MX 10   mail.techit.com.co.
+
+; Registros A (SRV-MED-1 -> 172.16.1.130)
+ns1     IN      A       172.16.1.130
+www     IN      A       172.16.1.130
+mail    IN      A       172.16.1.130
+
+; Registros CNAME (alias hacia www.techit.com.co)
+ventas  IN      CNAME   www.techit.com.co.
+redes   IN      CNAME   www.techit.com.co.
+
+; Registros A (SRV-MED-2 -> 172.16.1.131)
+ftp     IN      A       172.16.1.131
+app     IN      A       172.16.1.131

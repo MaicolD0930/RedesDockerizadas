@@ -1,0 +1,5 @@
+============================================================
+   TECHIT S.A. - ACCESO RESTRINGIDO (SSH v2)
+   Red Corporativa - VLAN 30 Sistemas (Medellin)
+   Uso exclusivo para administradores autorizados.
+============================================================
