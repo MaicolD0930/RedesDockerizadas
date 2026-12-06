@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TECHIT S.A. - Portal de Ventas</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #061412; color: #e2e8f0; line-height: 1.6; }
+    nav { background: rgba(6, 28, 24, 0.95); border-bottom: 1px solid #113831; padding: .9rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 700; font-size: 1.15rem; color: #34d399; text-decoration: none; }
+    .nav-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: .92rem; }
+    .nav-links a:hover { color: #34d399; }
+    .hero { background: linear-gradient(135deg, #065f46 0%, #042f2e 100%); padding: 3.2rem 2rem; text-align: center; border-bottom: 1px solid #115e59; }
+    .hero h1 { margin: 0 0 .6rem; font-size: 2.15rem; color: #fff; }
+    .hero p { margin: 0 auto; max-width: 640px; color: #d1fae5; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 2.5rem 2rem; }
+    h2 { color: #fff; margin: 0 0 .35rem; font-size: 1.45rem; }
+    .sub { color: #94a3b8; margin: 0 0 1.5rem; font-size: .95rem; }
+    .catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; margin-bottom: 2.8rem; }
+    .product { background: #0c1f1c; border: 1px solid #164e45; border-radius: 12px; padding: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .product .cat { font-size: .75rem; color: #34d399; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+    .product h3 { margin: .35rem 0 .5rem; color: #fff; font-size: 1.05rem; }
+    .product p { margin: 0 0 1rem; color: #94a3b8; font-size: .9rem; }
+    .price { font-size: 1.2rem; font-weight: 700; color: #6ee7b7; }
+    .quote-box { background: #0c1f1c; border: 1px solid #164e45; border-radius: 14px; padding: 1.75rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    label { display: block; font-size: .85rem; color: #a7f3d0; margin-bottom: .35rem; }
+    input, select { width: 100%; padding: .65rem .8rem; border-radius: 8px; border: 1px solid #1f5c52; background: #061412; color: #fff; font-size: .92rem; }
+    button { margin-top: 1.1rem; background: #059669; color: #fff; border: none; padding: .75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: .95rem; }
+    button:hover { background: #047857; }
+    #ok-msg { display: none; margin-top: 1rem; padding: .85rem 1rem; border-radius: 8px; background: rgba(16, 185, 129, .18); border: 1px solid #10b981; color: #a7f3d0; font-size: .92rem; }
+    footer { border-top: 1px solid #113831; padding: 1.5rem 2rem; text-align: center; color: #64748b; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="brand" href="http://ventas.techit.com.co">TECHIT S.A. · Comercial</a>
+    <div class="nav-links">
+      <a href="http://www.techit.com.co">Portal Corporativo</a>
+      <a href="http://app.techit.com.co">Aplicación Interna</a>
+      <a href="http://172.16.1.134">Webmail</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Portafolio Comercial y Cotizaciones</h1>
+    <p>Soluciones de redes, servidores y soporte empresarial para clientes en Medellín, Cali y Bogotá.</p>
+  </header>
+
+  <main class="container">
+    <h2>Catálogo de Servicios</h2>
+    <p class="sub">Planes empresariales disponibles para cotización inmediata.</p>
+
+    <div class="catalog">
+      <div class="product">
+        <div>
+          <span class="cat">Infraestructura</span>
+          <h3>Cableado Estructurado Cat 6A</h3>
+          <p>Instalación certificada de puntos de red, racks de comunicaciones y pruebas de continuidad para oficinas.</p>
+        </div>
+        <div class="price">$ 2.450.000 COP</div>
+      </div>
+
+      <div class="product">
+        <div>
+          <span class="cat">Conectividad</span>
+          <h3>Redes Corporativas y VLANs</h3>
+          <p>Segmentación por departamentos, enrutamiento multisucursal y despliegue de puntos Wi-Fi corporativos.</p>
+        </div>
+        <div class="price">$ 3.800.000 COP</div>
+      </div>
+
+      <div class="product">
+        <div>
+          <span class="cat">Servidores</span>
+          <h3>Implementación Linux Empresarial</h3>
+          <p>Despliegue de DNS, DHCP, correo corporativo, portales web y servidores de archivos FTP autenticados.</p>
+        </div>
+        <div class="price">$ 4.200.000 COP</div>
+      </div>
+
+      <div class="product">
+        <div>
+          <span class="cat">Soporte</span>
+          <h3>Póliza de Mantenimiento Mensual</h3>
+          <p>Monitoreo continuo, copias de respaldo, actualizaciones de seguridad y mesa de ayuda prioritaria.</p>
+        </div>
+        <div class="price">$ 1.350.000 / mes</div>
+      </div>
+    </div>
+
+    <div class="quote-box">
+      <h2>Solicitar Cotización Rápida</h2>
+      <p class="sub" style="margin-bottom: .5rem;">Nuestro equipo comercial responde el mismo día hábil.</p>
+      <form onsubmit="enviarCotizacion(event)">
+        <div class="form-grid">
+          <div>
+            <label for="empresa">Empresa / Cliente</label>
+            <input id="empresa" type="text" placeholder="Ej. Industrias del Valle S.A." required />
+          </div>
+          <div>
+            <label for="sede">Ciudad</label>
+            <select id="sede">
+              <option>Medellín</option>
+              <option>Cali</option>
+              <option>Bogotá</option>
+            </select>
+          </div>
+          <div>
+            <label for="servicio">Servicio de interés</label>
+            <select id="servicio">
+              <option>Cableado Estructurado Cat 6A</option>
+              <option>Redes Corporativas y VLANs</option>
+              <option>Implementación Linux Empresarial</option>
+              <option>Póliza de Mantenimiento Mensual</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit">Registrar solicitud</button>
+        <div id="ok-msg"></div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    TECHIT S.A. · Departamento de Ventas (<code>ventas.techit.com.co</code>) · Contacto comercial: ventas@techit.com.co
+  </footer>
+
+  <script>
+    function enviarCotizacion(e) {
+      e.preventDefault();
+      var emp = document.getElementById('empresa').value;
+      var sed = document.getElementById('sede').value;
+      var srv = document.getElementById('servicio').value;
+      var box = document.getElementById('ok-msg');
+      box.textContent = 'Solicitud registrada para ' + emp + ' (' + sed + ') — ' + srv + '. Un asesor de TECHIT S.A. se pondrá en contacto.';
+      box.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

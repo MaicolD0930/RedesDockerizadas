@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TECHIT S.A. - Portal Corporativo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #0b1120; color: #e2e8f0; line-height: 1.6; }
+    nav { background: rgba(15, 23, 42, 0.95); border-bottom: 1px solid #1e293b; padding: .9rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+    .brand { display: flex; align-items: center; gap: .7rem; font-weight: 700; font-size: 1.15rem; color: #fff; text-decoration: none; }
+    .nav-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: .92rem; transition: color .2s; }
+    .nav-links a:hover { color: #38bdf8; }
+    .hero { background: radial-gradient(circle at top right, #1d4ed8 0%, #0f172a 58%); padding: 4rem 2rem 3.5rem; border-bottom: 1px solid #1e293b; }
+    .hero-inner { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr .9fr; gap: 2.5rem; align-items: center; }
+    @media (max-width: 760px) { .hero-inner { grid-template-columns: 1fr; } }
+    .tag { display: inline-block; background: rgba(56, 189, 248, .15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, .35); padding: .25rem .75rem; border-radius: 999px; font-size: .8rem; font-weight: 600; margin-bottom: 1rem; }
+    h1 { font-size: 2.35rem; line-height: 1.15; margin: 0 0 1rem; color: #fff; }
+    .hero p { color: #cbd5e1; font-size: 1.05rem; margin: 0 0 1.5rem; }
+    .actions { display: flex; gap: .85rem; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: .7rem 1.25rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: .92rem; }
+    .btn-primary { background: #0284c7; color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-outline { border: 1px solid #475569; color: #e2e8f0; }
+    .btn-outline:hover { border-color: #38bdf8; color: #38bdf8; }
+    .hero-card { background: rgba(15, 23, 42, .78); border: 1px solid #334155; border-radius: 14px; padding: 1.5rem; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: 1rem; }
+    .stat { background: #0b1120; border: 1px solid #1e293b; border-radius: 10px; padding: .85rem; }
+    .stat strong { display: block; font-size: 1.35rem; color: #38bdf8; }
+    .stat span { font-size: .8rem; color: #94a3b8; }
+    .section { max-width: 1040px; margin: 0 auto; padding: 3rem 2rem; }
+    .section h2 { font-size: 1.5rem; color: #fff; margin: 0 0 .4rem; }
+    .section .sub { color: #94a3b8; margin: 0 0 1.75rem; font-size: .95rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 1.4rem; }
+    .card h3 { margin: 0 0 .5rem; color: #f8fafc; font-size: 1.08rem; }
+    .card p { margin: 0; color: #94a3b8; font-size: .92rem; }
+    .city-pill { display: inline-block; font-size: .75rem; background: #1e293b; color: #38bdf8; padding: .2rem .6rem; border-radius: 6px; margin-bottom: .75rem; }
+    footer { border-top: 1px solid #1e293b; padding: 1.75rem 2rem; text-align: center; color: #64748b; font-size: .85rem; background: #090e1a; }
+    footer strong { color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="brand" href="http://www.techit.com.co">
+      <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#0284c7"/>
+        <path d="M16 22H48M32 22V46M20 46H44" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="20" cy="46" r="3.5" fill="#38bdf8"/>
+        <circle cx="44" cy="46" r="3.5" fill="#38bdf8"/>
+      </svg>
+      TECHIT S.A.
+    </a>
+    <div class="nav-links">
+      <a href="#sedes">Sedes</a>
+      <a href="#servicios">Servicios TI</a>
+      <a href="http://ventas.techit.com.co">Portal de Ventas</a>
+      <a href="http://app.techit.com.co">Intranet App</a>
+      <a href="http://172.16.1.134">Correo Web</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="tag">Intranet Corporativa · Colombia</span>
+        <h1>Conectividad e infraestructura tecnológica para nuestras tres sedes</h1>
+        <p>Bienvenido al portal institucional de <strong>TECHIT S.A.</strong> Desde aquí nuestros equipos de Medellín, Cali y Bogotá acceden a los servicios internos, soporte técnico y plataformas comerciales.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="http://ventas.techit.com.co">Ir al Portal de Ventas</a>
+          <a class="btn btn-outline" href="http://app.techit.com.co">Abrir Aplicación Interna</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <svg viewBox="0 0 320 120" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Red Nacional TECHIT">
+          <line x1="65" y1="62" x2="160" y2="38" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <line x1="255" y1="62" x2="160" y2="38" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <circle cx="160" cy="38" r="20" fill="#0284c7"/>
+          <text x="160" y="42" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">MED</text>
+          <circle cx="65" cy="62" r="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="65" y="66" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">CAL</text>
+          <circle cx="255" cy="62" r="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="255" y="66" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">BOG</text>
+          <text x="160" y="102" text-anchor="middle" fill="#94a3b8" font-size="11">Red Corporativa Multisucursal · techit.com.co</text>
+        </svg>
+        <div class="stat-grid">
+          <div class="stat"><strong>3 Sedes</strong><span>Medellín, Cali y Bogotá</span></div>
+          <div class="stat"><strong>99.9%</strong><span>Disponibilidad interna</span></div>
+          <div class="stat"><strong>24/7</strong><span>Mesa de ayuda TI</span></div>
+          <div class="stat"><strong>VLAN 30</strong><span>Centro de datos MED</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="sedes">
+    <h2>Presencia Nacional</h2>
+    <p class="sub">Operación coordinada desde nuestra sede central en Medellín hacia las regionales.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="city-pill">Sede Principal</span>
+        <h3>Medellín</h3>
+        <p>Dirección administrativa, Presupuesto, Tesorería, Ventas y centro de datos principal con los servicios corporativos de TECHIT S.A.</p>
+      </div>
+      <div class="card">
+        <span class="city-pill">Regional Occidente</span>
+        <h3>Cali</h3>
+        <p>Centro de operaciones de Logística, Gestión Humana y Mercadeo, con respaldo local de archivos corporativos.</p>
+      </div>
+      <div class="card">
+        <span class="city-pill">Regional Centro</span>
+        <h3>Bogotá</h3>
+        <p>Atención al público, Finanzas y Contabilidad conectados directamente a los servicios centrales de la compañía.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="servicios" style="padding-top: 0;">
+    <h2>Servicios Internos Disponibles</h2>
+    <p class="sub">Herramientas activas para colaboradores de TECHIT S.A.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Correo Corporativo</h3>
+        <p>Cuentas oficiales <strong>@techit.com.co</strong> con acceso web y clientes de escritorio para comunicación entre sedes.</p>
+      </div>
+      <div class="card">
+        <h3>Transferencia de Archivos (FTP)</h3>
+        <p>Repositorio autenticado en <strong>ftp.techit.com.co</strong> para el intercambio seguro de reportes y documentos.</p>
+      </div>
+      <div class="card">
+        <h3>Soporte y Mesa de Ayuda</h3>
+        <p>Atención a incidentes de red, estaciones de trabajo y telefonía IP desde el área de Sistemas.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>TECHIT S.A.</strong> · Portal Corporativo (<code>www.techit.com.co</code>) · Sede Principal Medellín · Equipo: Michael Colmenares, Isabela Carballo y Jorge Martínez
+  </footer>
+</body>
+</html>
