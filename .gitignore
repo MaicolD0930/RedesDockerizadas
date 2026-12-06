@@ -1,0 +1,18 @@
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs y archivos temporales
+*.log
+*.tmp
+*.swp
+
+# Datos persistentes de prueba / volúmenes locales
+mail/data/
+ftp/data/
+portainer_data/
+webtop_config/
+
+# Secretos locales (si se usan variables de entorno)
+.env
