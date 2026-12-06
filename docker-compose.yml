@@ -1,0 +1,198 @@
+services:
+  # =====================================================================
+  # SRV-MED-1 (172.16.1.130) - Contenedor base con SSH v2
+  # Comparte red con: web (Fase 1), dns (Fase 2), mail (Fase 5)
+  # =====================================================================
+  srv-med-1:
+    build: ./ssh
+    container_name: srv-med-1
+    hostname: srv-med-1
+    ports:
+      - "8080:80"
+    networks:
+      techit-net:
+        ipv4_address: 172.16.1.130
+    restart: "no"
+
+  # =====================================================================
+  # Servicio Web (Nginx) en SRV-MED-1 (172.16.1.130:80)
+  # =====================================================================
+  web:
+    image: nginx:alpine
+    container_name: techit-web
+    network_mode: "service:srv-med-1"
+    depends_on:
+      - srv-med-1
+    volumes:
+      - ./web/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./web/www:/usr/share/nginx/www:ro
+      - ./web/ventas:/usr/share/nginx/ventas:ro
+    restart: "no"
+
+  # =====================================================================
+  # Servicio DNS (Bind9) en SRV-MED-1 (172.16.1.130:53)
+  # =====================================================================
+  dns:
+    image: internetsystemsconsortium/bind9:9.18
+    container_name: techit-dns
+    network_mode: "service:srv-med-1"
+    depends_on:
+      - srv-med-1
+    volumes:
+      - ./dns/named.conf:/etc/bind/named.conf:ro
+      - ./dns/db.techit.com.co:/etc/bind/zones/db.techit.com.co:ro
+    restart: "no"
+
+  # =====================================================================
+  # Servicio de Correo (Postfix + Dovecot) en SRV-MED-1 (172.16.1.130)
+  # =====================================================================
+  mail:
+    build: ./mail
+    container_name: techit-mail
+    network_mode: "service:srv-med-1"
+    depends_on:
+      - srv-med-1
+    restart: "no"
+
+  # =====================================================================
+  # SRV-MED-2 (172.16.1.131) - Contenedor base con SSH v2
+  # Comparte red con: ftp (Fase 3), dhcp (Fase 4), app (Fase 6)
+  # =====================================================================
+  srv-med-2:
+    build: ./ssh
+    container_name: srv-med-2
+    hostname: srv-med-2
+    ports:
+      - "8081:80"
+    networks:
+      techit-net:
+        ipv4_address: 172.16.1.131
+    restart: "no"
+
+  # =====================================================================
+  # Servicio FTP (vsftpd) en SRV-MED-2 (172.16.1.131:21)
+  # =====================================================================
+  ftp:
+    build: ./ftp
+    container_name: techit-ftp
+    network_mode: "service:srv-med-2"
+    depends_on:
+      - srv-med-2
+    restart: "no"
+
+  # =====================================================================
+  # Servicio DHCP (ISC DHCP) en SRV-MED-2 (172.16.1.131:67/udp)
+  # =====================================================================
+  dhcp:
+    build: ./dhcp
+    container_name: techit-dhcp
+    network_mode: "service:srv-med-2"
+    depends_on:
+      - srv-med-2
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    restart: "no"
+
+  # =====================================================================
+  # Aplicacion Web (app.techit.com.co) en SRV-MED-2 (172.16.1.131:80)
+  # =====================================================================
+  app:
+    image: nginx:alpine
+    container_name: techit-app
+    network_mode: "service:srv-med-2"
+    depends_on:
+      - srv-med-2
+    volumes:
+      - ./app:/usr/share/nginx/html:ro
+    restart: "no"
+
+  # =====================================================================
+  # Cliente Linux CLI (Ubuntu) para pruebas de red (172.16.1.132)
+  # =====================================================================
+  client:
+    build: ./client
+    container_name: techit-client
+    hostname: client-med
+    init: true
+    command: ["sleep", "infinity"]
+    cap_add:
+      - NET_ADMIN
+    dns:
+      - 172.16.1.130
+    networks:
+      techit-net:
+        ipv4_address: 172.16.1.132
+    restart: "no"
+
+  # =====================================================================
+  # FASE 6 (PERFIL "visual"): Levantar con:
+  #   docker compose --profile visual up -d
+  # =====================================================================
+  webtop:
+    build: ./webtop
+    container_name: techit-webtop
+    profiles: ["visual"]
+    cap_add:
+      - NET_ADMIN
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Bogota
+    volumes:
+      - ./webtop/NOTAS_PASO_A_PASO.txt:/config/Desktop/NOTAS_PASO_A_PASO.txt:ro
+    ports:
+      - "3000:3000"
+    shm_size: "1gb"
+    dns:
+      - 172.16.1.130
+    networks:
+      techit-net:
+        ipv4_address: 172.16.1.133
+    restart: "no"
+
+  roundcube:
+    image: roundcube/roundcubemail:latest
+    container_name: techit-roundcube
+    profiles: ["visual"]
+    environment:
+      - ROUNDCUBEMAIL_DEFAULT_HOST=172.16.1.130
+      - ROUNDCUBEMAIL_DEFAULT_PORT=143
+      - ROUNDCUBEMAIL_SMTP_SERVER=172.16.1.130
+      - ROUNDCUBEMAIL_SMTP_PORT=25
+    volumes:
+      - ./mail/roundcube-custom.php:/var/roundcube/config/custom.inc.php:ro
+    ports:
+      - "8082:80"
+    dns:
+      - 172.16.1.130
+    networks:
+      techit-net:
+        ipv4_address: 172.16.1.134
+    restart: "no"
+
+  portainer:
+    image: portainer/portainer-ce:lts
+    container_name: techit-portainer
+    profiles: ["visual"]
+    ports:
+      - "9000:9000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+    networks:
+      techit-net:
+        ipv4_address: 172.16.1.135
+    restart: "no"
+
+volumes:
+  portainer_data:
+
+networks:
+  techit-net:
+    name: techit-net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.16.1.128/27
+          gateway: 172.16.1.129

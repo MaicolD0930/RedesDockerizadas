@@ -1,0 +1,146 @@
+======================================================================
+   			RETO 2 TECHIT S.A.
+   Integrantes: Michael Colmenares, Isabela Carballo, Jorge Martinez
+   Sistemas (172.16.1.128/27 | Gateway: 172.16.1.129)
+======================================================================
+
+  - SRV-MED-2 (172.16.1.131): Lista Servidores
+  - Roundcube (172.16.1.134): Servidor Correo
+  - Portainer (172.16.1.135): Direccion contenedores Docker http://localhost:9000
+
+======================================================================
+0: RED Y CLIENTE LINUX
+======================================================================
+  ip -4 addr show eth0
+  ping -c 2 172.16.1.130
+  ping -c 2 172.16.1.131
+
+Explicacion:
+  "Este es el Reto 2 de TECHIT S.A. Montamos una pequeña empresa
+  de servicios de red dentro de un computador, usando contenedores
+  Docker, que son como computadores en miniatura.
+  Usamos las mismas direcciones IP de nuestro taller final.
+  Estamos en el cliente, que es el computador de un empleado.
+  Con el ping comprobamos que 've' a los dos servidores: el .130,
+  que es el de Medellín 1, y el .131, el de Medellín 2."
+
+======================================================================
+1: SSH
+======================================================================
+  ssh admin@172.16.1.130
+  (si pregunta "yes/no" escribir yes, luego clave: techit123)
+  hostname
+  cat /etc/os-release
+  exit
+
+Explicacion:
+  "SSH sirve para manejar el servidor a distancia y de forma segura,
+  como tener la llave de la oficina sin estar ahí.
+  Apenas nos conectamos aparece el aviso de TECHIT, que dice que
+  solo entran administradores autorizados. Después nos pide la
+  contraseña, y al entrar vemos que estamos dentro del servidor
+  srv-med-1, que usa Linux."
+
+======================================================================
+2: DHCP
+======================================================================
+  sudo udhcpc -i eth0 -n -q -s /usr/local/bin/dhcp-add.sh
+  ip -4 addr show eth0
+
+Explicacion:
+  "El DHCP es como el portero de un edificio: a cada empleado que
+  llega le asigna automáticamente un número de escritorio, o sea,
+  una dirección IP. El cliente la pide y el servidor .131 le
+  responde con una dentro del rango que definimos en el taller,
+  del .139 al .158. Las primeras direcciones quedan libres para los
+  servidores. Una aclaración: como esto corre en Docker, el cliente
+  recibe la IP nueva y la guarda junto a la que ya tenía, en vez de
+  cambiarla. En una red real la reemplazaría."
+
+======================================================================
+3: DNS
+======================================================================
+  nslookup www.techit.com.co 172.16.1.130
+  nslookup -type=MX techit.com.co 172.16.1.130
+  nslookup redes.techit.com.co 172.16.1.130
+  nslookup ventas.techit.com.co 172.16.1.130
+  nslookup ftp.techit.com.co 172.16.1.130
+  nslookup mail.techit.com.co 172.16.1.130
+
+Explicacion:
+  "El DNS es como la agenda de contactos del celular: nos
+  permite escribir un nombre en vez de memorizar números.
+  Cada comando le pregunta a nuestro servidor .130: '¿a qué
+  dirección corresponde este nombre?' y él responde.
+  Aquí están los tres registros que pide el reto: www apunta
+  al servidor web, el registro MX le dice al mundo dónde está
+  el correo de la empresa, y redes es un apodo, un alias, que
+  lleva al mismo lugar que www."
+
+======================================================================
+4: WEB
+======================================================================
+1) http://www.techit.com.co     -> Portal Corporativo
+2) http://ventas.techit.com.co  -> Portal de Ventas
+3) http://redes.techit.com.co   -> Alias redes
+4) http://app.techit.com.co     -> Aplicacion Web en SRV-MED-2
+
+  curl -s http://www.techit.com.co | grep "<title>"
+  curl -s http://ventas.techit.com.co | grep "<title>"
+  curl -s http://redes.techit.com.co | grep "<title>"
+  curl -s http://app.techit.com.co | grep "<title>"
+
+Explicacion:
+  "Ahora abrimos las páginas de la empresa escribiendo nombres,
+  no números, gracias al DNS. www y redes muestran el portal
+  principal. ventas muestra una página distinta aunque vive en el
+  mismo servidor, como dos locales en un mismo edificio. Y app abre
+  nuestra aplicación, que viene del segundo servidor.
+  En la terminal comprobamos lo mismo: cada comando trae el
+  título de la página."
+
+======================================================================
+5: FTP
+======================================================================
+  cd ~
+  lftp -u ftpuser,techit123 ftp.techit.com.co
+  cd archivos
+  ls
+  get bienvenida.txt
+  !echo "Archivo subido en la demo de TECHIT" > prueba_demo.txt
+  put prueba_demo.txt
+  ls
+  bye
+  cat bienvenida.txt
+
+Explicacion:
+  "FTP es una bodega para intercambiar archivos entre computadores.
+  Para entrar hay que identificarse con usuario y clave.
+  Primero miramos qué hay dentro. Luego descargamos bienvenida.txt
+  al cliente, y subimos un archivo nuevo. Al listar de nuevo,
+  vemos que quedó guardado en el servidor."
+
+======================================================================
+6: CORREO
+======================================================================
+Ip http://172.16.1.134
+-> Usuarios  juan / techit123    y    maria / techit123
+-> Correo    maria@techit.com.co
+
+Cmd
+  printf "From: juan@techit.com.co\r\nTo: maria@techit.com.co\r\nSubject: Prueba CLI TECHIT\r\n\r\nHola Maria, enviado por SMTP.\r\n" > /tmp/msg.eml
+  curl --url "smtp://mail.techit.com.co:25" --mail-from "juan@techit.com.co" --mail-rcpt "maria@techit.com.co" --upload-file /tmp/msg.eml
+  curl -s "imap://mail.techit.com.co:143/INBOX" --user "maria:techit123" -X "SEARCH ALL"
+  (el último número que aparezca es el correo nuevo; usarlo en lugar de X:)
+  curl -s "imap://mail.techit.com.co:143/INBOX;UID=X" --user "maria:techit123"
+
+Explicacion:
+  "Por último, el correo de la empresa, con direcciones
+  @techit.com.co. Usamos dos programas libres que trabajan
+  juntos: Postfix, que es el cartero que envía y recibe, y
+  Dovecot, que es el buzón donde se guardan los mensajes.
+  Roundcube es la pantalla web para usarlos.
+  Entramos como Juan y le escribimos a María. Cerramos sesión,
+  entramos como María y el mensaje ya está en su bandeja.
+  Como prueba extra, en la terminal enviamos otro correo y lo
+  leemos directamente en el buzón."

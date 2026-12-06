@@ -1,0 +1,28 @@
+# Configuracion Postfix - TECHIT S.A. (SRV-MED-1: 172.16.1.130)
+smtpd_banner = $myhostname ESMTP TECHIT S.A.
+biff = no
+append_dot_mydomain = no
+compatibility_level = 3.6
+
+myhostname = mail.techit.com.co
+mydomain = techit.com.co
+myorigin = $mydomain
+mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain
+relayhost =
+mynetworks = 127.0.0.0/8 172.16.1.128/27
+
+inet_interfaces = all
+inet_protocols = ipv4
+alias_maps = hash:/etc/aliases
+alias_database = hash:/etc/aliases
+home_mailbox = Maildir/
+mailbox_size_limit = 0
+recipient_delimiter = +
+
+# Autenticacion SASL via Dovecot (para clientes y Roundcube)
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_sasl_auth_enable = yes
+smtpd_recipient_restrictions = permit_mynetworks, permit_sasl_authenticated, reject_unauth_destination
+
+maillog_file = /dev/stdout
